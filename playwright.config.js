@@ -43,13 +43,21 @@ export default defineConfig({
     { name: "setup", testMatch: /.*\.setup\.js/ },
     {
       name: "chromium",
+      testIgnore: "**/api/**",
       use: {
         ...devices["Desktop Chrome"],
         storageState: ".auth/standard.json",
       },
       dependencies: ["setup"],
     },
-
+    {
+      name: "api",
+      testMatch: "**/api/**/*.spec.js",
+      use: {
+        baseURL: env.api.baseURL,
+        extraHTTPHeaders: { Accept: "application/json" },
+      },
+    },
     /*  {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },

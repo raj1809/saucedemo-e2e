@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-const required = ['BASE_URL', 'STANDARD_USER', 'STANDARD_PASSWORD', 'LOCKED_USER'];
+const required = ['BASE_URL', 'STANDARD_USER', 'STANDARD_PASSWORD', 'LOCKED_USER','API_URL', 'API_USER', 'API_PASSWORD'];
 const missing = required.filter((key) => !process.env[key]);
 if (missing.length) {
   throw new Error(`Missing in .env: ${missing.join(', ')}`);
@@ -18,4 +18,11 @@ export const env = {
       username: process.env.LOCKED_USER,
     },
   },
+  
+  api: {
+  baseURL: process.env.API_URL,
+  username: process.env.API_USER,
+  password: process.env.API_PASSWORD,
+},
+
 };
