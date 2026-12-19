@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 
 export class LoginPage {
   /**
@@ -12,7 +13,7 @@ export class LoginPage {
     this.errorDismissButton = page.getByTestId('error-button');
   }
 
-  async goto() {
+  async open() {
     await this.page.goto('/');
   }
 
@@ -20,5 +21,14 @@ export class LoginPage {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
+  }
+
+  async expectError(text) {
+    await expect(this.errorMessage).toContainText(text);
+  }
+
+  async dismissError() {
+    await this.errorDismissButton.click();
+    await expect(this.errorMessage).toBeHidden();
   }
 }
