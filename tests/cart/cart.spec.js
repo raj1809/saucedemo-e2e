@@ -2,7 +2,7 @@ import { test, expect } from "../../fixtures/index.js";
 
 const product = "Sauce Labs Backpack";
 
-test.only("adding a product updates the badge and the cart", async ({
+test("adding a product updates the badge and the cart", async ({
   inventoryPage,
   cartPage,
 }) => {
