@@ -1,0 +1,45 @@
+1. Walk me through your framework.
+
+"It's a Playwright framework in JavaScript, testing a demo shop for UI and a booking API for API tests. It uses the Page Object Model with a BasePage and shared components like the header. Login runs once in a setup project and saves the session. Custom fixtures give tests their page objects, an API client and test data that cleans itself up. UI and API tests are separate projects. GitHub Actions runs ESLint and then all tests on every push, and uploads the report."
+
+2. How does login reuse work, and why not log in in beforeEach?
+
+"A setup project logs in once and saves cookies and localStorage with storageState. The test project depends on setup and loads that file, so every test starts logged in. It's faster, avoids login rate limits, and if login breaks, one clear setup failure appears in the report instead of every test failing."
+
+3. What are fixtures, and why use them instead of beforeEach?
+
+"A fixture is something Playwright prepares when a test asks for it by name, like the built-in page. I extend test with my own: page objects, an API client, and a booking. Code before use() is setup, code after is teardown, and teardown runs even if the test fails. Fixtures are lazy, so a test only gets what it asks for. Each test gets a fresh instance, and they can depend on each other. beforeEach runs for every test in the file whether it's needed or not, and it relies on shared let variables."
+
+If they push: "What scope do they have?" → "Test scope by default: new for every test. Worker scope shares one instance per worker, which is useful for expensive things like an API login."
+
+4. Why the Page Object Model, and why components?
+
+"Page objects keep locators and actions out of tests, so a UI change means one fix in one file, and tests read like user steps. Shared UI, like the header that appears on every page, lives in a Header component. Pages extend a BasePage that creates the header, so every page gets it without duplicating locators."
+
+5. How do you manage test data?
+
+"Two ways. Faker factories like buildCustomer() create random valid data, and you can override fields with spread, for example buildCustomer({ firstName: 'Raj' }). For data that must exist before a test, a fixture creates it through the API, gives it to the test, and deletes it afterwards. That's fast, isolated, and cleans up even when the test fails. Nothing is shared between tests."
+
+6. How do you choose locators?
+
+"I prefer what users see: getByRole, getByLabel, getByPlaceholder, then getByTestId. The app uses data-test, so I set testIdAttribute in the config. I avoid XPath and long CSS chains because they break when layout changes. For lists I use filter({ hasText }) to target one item, then search inside it. Playwright auto-waits for the element before acting, so I never need manual waits."
+
+7. A test passes locally but fails in CI. How do you debug it?
+
+"First I open the HTML report artifact that CI uploads, and the trace, which I keep on failure: it shows each step, the DOM, network calls and console. Then I check environment differences. In my project, CI once failed because I added a new required env variable locally but hadn't added it to the GitHub variables and the workflow. My config fails fast with the missing key's name, so it was quick to spot. Other usual causes are headless timing, screen size, or data that exists locally but not in CI."
+
+8. How do you deal with flaky tests?
+
+"I fix the cause instead of hiding it. The common causes are hard waits, shared data and order dependence. So I use web-first assertions like toBeVisible, which retry automatically, never waitForTimeout, and every test creates its own data. Retries are on in CI only as a safety net, and Playwright marks a test that passes on retry as flaky, so it shows in the report and I fix it rather than ignore it."
+
+9. How do you stop broken tests from reaching main?
+
+"Several layers. ESLint with Playwright rules blocks test.only, hard waits and conditional assertions. forbidOnly in the config also fails CI if a test.only slips through. CI runs lint and tests on every pull request. I learned that a red check alone isn't enough: I once merged a PR with a failing lint check. The fix is a branch ruleset that requires the check to pass, so the merge button is blocked."
+
+10. How did you use AI in this project, and what are the risks?
+
+"I used Claude Code with Playwright MCP. MCP gives Claude a real browser, so it can open the app and suggest real locators. I put project rules in CLAUDE.md: POM, role-based locators, no hard waits. Claude drafts code and reviews mine, but I run and check everything. The risk is plausible but wrong code. For example, it suggested getByTestId('username'), which didn't work until I configured data-test as the test ID attribute. So I never trust an AI locator until it has passed a run."
+
+Bonus: How would you scale this to 500+ tests?
+
+"Keep tests independent, which my fixtures already enforce, then add parallelism: more workers per machine and sharding in CI with --shard=1/4 across a matrix, then merge the reports. I'd create more data through the API instead of the UI, and keep a small @smoke tag for pull requests with the full suite running nightly."

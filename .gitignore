@@ -10,3 +10,4 @@ node_modules/
 .auth/
 .playwright-mcp/
 .claude/settings.local.json
+.q&a

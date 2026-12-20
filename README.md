@@ -48,7 +48,6 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
    API_USER=            # booking API user
    API_PASSWORD=        # booking API password
    ```
-   `.env.example` currently lists only the first four. Add the three `API_` lines yourself.
 
 If any value is missing, the tests stop right away and tell you which one. `.env` is ignored by git, so your passwords stay on your machine.
 
@@ -82,9 +81,10 @@ Set these in the repo under **Settings → Secrets and variables → Actions**.
 |---|---|
 | `BASE_URL` | Variable |
 | `STANDARD_USER` | Variable |
+| `LOCKED_USER` | Variable |
 | `API_URL` | Variable |
 | `API_USER` | Variable |
 | `STANDARD_PASSWORD` | Secret |
 | `API_PASSWORD` | Secret |
 
-**Known gap:** the code also needs `LOCKED_USER`, but the workflow does not pass it yet. Until `LOCKED_USER: ${{ vars.LOCKED_USER }}` is added to the workflow's `env:` block (and the variable is created), CI will stop with "Missing in .env: LOCKED_USER".
+If one of these is missing, CI stops right away with "Missing in .env: NAME".
