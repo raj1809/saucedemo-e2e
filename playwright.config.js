@@ -75,7 +75,7 @@ export default defineConfig({
         storageState: ".auth/standard.json",
       },
       dependencies: ["setup"],
-    },
+    }, 
 
     /* Test against mobile viewports. */
     // {
