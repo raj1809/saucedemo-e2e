@@ -8,7 +8,7 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 - **Products:** a logged-in user sees 6 products; sorting by price works.
 - **Cart:** adding a product updates the badge and the cart; logging out from the header.
 - **Checkout:** a full purchase, correct item total, tax and total, and an error for each missing field.
-- **Booking API:** create a booking and read it back; a missing booking returns 404.
+- **Booking API:** create, read, update and delete; guests are refused; updates with missing data are rejected.
 
 ## Tech stack
 

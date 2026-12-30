@@ -30,6 +30,10 @@ export const test = base.extend({
     await use(api);
   },
 
+  guestApi: async ({ request }, use) => {
+    await use(new BookingApi(request));
+  },
+
   booking: async ({ bookingApi }, use) => {
     const created = await bookingApi.create(buildBooking());
     await use(created);

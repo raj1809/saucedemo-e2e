@@ -27,9 +27,21 @@ export class BookingApi {
     return this.request.get(`/booking/${id}`);
   }
 
+  async update(id, booking) {
+    return this.request.put(`/booking/${id}`, {
+      data: booking,
+      headers: this.authHeaders(),
+    });
+  }
+
   async delete(id) {
     return this.request.delete(`/booking/${id}`, {
-      headers: { Cookie: `token=${this.token}` },
+      headers: this.authHeaders(),
     });
+  }
+
+  // No token means no header, so a guest sends no login at all.
+  authHeaders() {
+    return this.token ? { Cookie: `token=${this.token}` } : {};
   }
 }
