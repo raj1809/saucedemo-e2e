@@ -3,7 +3,10 @@ import { BasePage } from './BasePage.js';
 export class CartPage extends BasePage {
   constructor(page) {
     super(page);
-    this.items = page.getByTestId('inventory-item');
+    // Look only inside the cart, because the products page uses the same test id.
+    this.items = page
+      .getByTestId('cart-contents-container')
+      .getByTestId('inventory-item');
     this.checkoutButton = page.getByTestId('checkout');
   }
 
