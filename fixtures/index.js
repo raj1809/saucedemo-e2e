@@ -33,7 +33,10 @@ bookingApi: async ({ request }, use) => {
 booking: async ({ bookingApi }, use) => {
   const created = await bookingApi.create(buildBooking());
   await use(created);
-  await bookingApi.delete(created.bookingid);
+  const deleted = await bookingApi.delete(created.bookingid);
+if (!deleted.ok()) {
+  throw new Error(`Booking cleanup failed: ${deleted.status()}`);
+}
 },
 
 });
