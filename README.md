@@ -33,6 +33,21 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 
 ## Set up `.env`
 
+You need Node 22
+
+```
+git clone https://github.com/raj1809/saucedemo-e2e.git
+cd saucedemo-e2e
+npm ci
+npx playwright install chromium firefox webkit
+cp .env.example .env
+npm test
+```
+In Windows Command Prompt, use `copy` instead of `cp`.
+
+The logins in `.env.example` are public demo accounts. In a real project, that file would hold no passwords. The CI pipeline already reads its passwords from GitHub Secrets.
+
+
 1. Install packages and the browsers:
    ```
    npm ci
