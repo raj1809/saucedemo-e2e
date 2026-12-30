@@ -1,4 +1,3 @@
-
 export class LoginPage {
   /**
    * @param {import('@playwright/test').Page} page
@@ -20,5 +19,4 @@ export class LoginPage {
     await this.passwordInput.fill(password);
     await this.loginButton.click();
   }
-
 }
