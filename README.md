@@ -8,7 +8,7 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus API 
 
 - **Login:** valid login, wrong password, locked-out user, empty username.
 - **Products:** a logged-in user sees 6 products; sorting by price works.
-- **Cart:** adding a product updates the badge and the cart; logging out from the header.
+- **Cart:** adding and removing products updates the badge and the cart; logging out from the header.
 - **Checkout:** a full purchase, correct item total, tax and total, and an error for each missing field.
 - **Booking API:** create, read, update and delete; guests are refused; updates with missing data are rejected.
 - **Known bugs:** three of the bugs below have a test that will alert us when they are fixed.
