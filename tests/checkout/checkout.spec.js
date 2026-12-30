@@ -7,7 +7,6 @@ test('user can buy a product end to end', async ({ inventoryPage, cartPage, chec
   await inventoryPage.header.openCart();
   await cartPage.checkout();
 
-  //await checkoutPage.fillCustomer({ firstName: 'Test', lastName: 'User', postalCode: '2000' });
   await checkoutPage.fillCustomer(buildCustomer());
   await checkoutPage.finish();
 

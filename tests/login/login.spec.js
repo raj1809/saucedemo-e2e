@@ -26,7 +26,7 @@ test.describe("Login", () => {
   });
 
   test("locked out user cannot log in", async ({ loginPage }) => {
-    await loginPage.login("locked_out_user", env.users.standard.password);
+    await loginPage.login(env.users.locked.username, env.users.standard.password);
     await expect(loginPage.errorMessage).toContainText("locked out");
   });
 

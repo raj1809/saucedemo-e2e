@@ -22,7 +22,7 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 
 | Folder | What is in it |
 |---|---|
-| `tests/` | The test files, grouped by feature (`login`, `cart`, `checkout`, `Inventory`, `api`), plus `auth.setup.js`. |
+| `tests/` | The test files, grouped by feature (`login`, `cart`, `checkout`, `inventory`, `api`), plus `auth.setup.js`. |
 | `pages/` | Page objects: one class per page, with its locators and actions. |
 | `components/` | Parts shared by many pages, like the header. |
 | `fixtures/` | Custom `test` that gives tests ready-made page objects and API helpers. |
@@ -46,23 +46,6 @@ npm test
 In Windows Command Prompt, use `copy` instead of `cp`.
 
 The logins in `.env.example` are public demo accounts. In a real project, that file would hold no passwords. The CI pipeline already reads its passwords from GitHub Secrets.
-
-
-1. Install packages and the browsers:
-   ```
-   npm ci
-   npx playwright install chromium firefox webkit
-   ```
-2. Copy `.env.example` to `.env` and fill in every value:
-   ```
-   BASE_URL=            # shop address, e.g. https://www.saucedemo.com
-   STANDARD_USER=       # login name for the shop
-   STANDARD_PASSWORD=   # password for that user
-   LOCKED_USER=         # the locked-out user's name
-   API_URL=             # booking API address
-   API_USER=            # booking API user
-   API_PASSWORD=        # booking API password
-   ```
 
 If any value is missing, the tests stop right away and tell you which one. `.env` is ignored by git, so your passwords stay on your machine.
 

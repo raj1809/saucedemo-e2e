@@ -14,8 +14,8 @@ test("adding a product updates the badge and the cart", async ({
   await expect(cartPage.itemNamed(product)).toBeVisible();
 });
 
-test("user can log out from the header", async ({ page, inventoryPage }) => {
+test("user can log out from the header", async ({ inventoryPage, loginPage }) => {
   await inventoryPage.open();
   await inventoryPage.header.logout();
-  await expect(page.getByTestId("login-button")).toBeVisible();
+  await expect(loginPage.loginButton).toBeVisible();
 });
