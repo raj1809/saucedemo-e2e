@@ -1,5 +1,7 @@
 # saucedemo-e2e
 
+[![E2E tests](https://github.com/raj1809/saucedemo-e2e/actions/workflows/playwright.yml/badge.svg)](https://github.com/raj1809/saucedemo-e2e/actions/workflows/playwright.yml)
+
 End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus API tests for the [Restful Booker](https://restful-booker.herokuapp.com) booking service.
 
 ## What it tests
@@ -10,6 +12,27 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus API 
 - **Checkout:** a full purchase, correct item total, tax and total, and an error for each missing field.
 - **Booking API:** create, read, update and delete; guests are refused; updates with missing data are rejected.
 - **Known bugs:** three of the bugs below have a test that will alert us when they are fixed.
+
+## Test strategy
+
+**What I tested first:** the things that cost a business the most if they break.
+
+1. **Money:** the item total, tax and final price at checkout.
+2. **Access:** login, and making sure guests cannot change or delete bookings.
+3. **Data:** a saved booking comes back exactly as it was sent.
+
+**Browser or API:** I use browser tests for what a customer sees and does. I use API tests for data and access rules, because they are faster and more stable.
+
+**Known bugs:** tests for known bugs are marked as expected failures. If a bug is fixed, its test goes red and tells us to update it.
+
+**What I left out, and why:**
+
+| Not covered         | Reason                                                                    |
+| ------------------- | ------------------------------------------------------------------------- |
+| Layout and images   | Checked by hand. Screenshot tests need regular upkeep on a changing site. |
+| Mobile screen sizes | Next on my list, because many customers shop on their phones.             |
+| Speed and load      | These are public practice sites, so load testing them would be unfair.    |
+| Accessibility       | Needs its own review with a keyboard and a screen reader.                 |
 
 ## Bugs found
 
