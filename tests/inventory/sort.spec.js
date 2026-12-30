@@ -1,6 +1,8 @@
 import { test, expect } from '../../fixtures/index.js';
 
-test('sorting by price low to high shows prices in ascending order', async ({ inventoryPage }) => {
+test('sorting by price low to high shows prices in ascending order', async ({
+  inventoryPage,
+}) => {
   await inventoryPage.open();
   await expect(inventoryPage.items).toHaveCount(6);
 

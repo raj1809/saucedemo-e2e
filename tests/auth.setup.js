@@ -7,7 +7,10 @@ const authFile = '.auth/standard.json';
 setup('log in as standard user', async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.open();
-  await loginPage.login(env.users.standard.username, env.users.standard.password);
+  await loginPage.login(
+    env.users.standard.username,
+    env.users.standard.password,
+  );
   await expect(page).toHaveURL(/inventory\.html/);
 
   await page.context().storageState({ path: authFile });

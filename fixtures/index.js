@@ -12,33 +12,32 @@ export const test = base.extend({
     await use(new LoginPage(page));
   },
 
-inventoryPage: async ({ page }, use) => {
-  await use(new InventoryPage(page));
-},
+  inventoryPage: async ({ page }, use) => {
+    await use(new InventoryPage(page));
+  },
 
-cartPage: async ({ page }, use) => {
-  await use(new CartPage(page));
-},
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
 
-checkoutPage: async ({ page }, use) => {
-  await use(new CheckoutPage(page));
-},
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
+  },
 
-bookingApi: async ({ request }, use) => {
-  const api = new BookingApi(request);
-  await api.login(env.api.username, env.api.password);
-  await use(api);
-},
+  bookingApi: async ({ request }, use) => {
+    const api = new BookingApi(request);
+    await api.login(env.api.username, env.api.password);
+    await use(api);
+  },
 
-booking: async ({ bookingApi }, use) => {
-  const created = await bookingApi.create(buildBooking());
-  await use(created);
-  const deleted = await bookingApi.delete(created.bookingid);
-if (!deleted.ok()) {
-  throw new Error(`Booking cleanup failed: ${deleted.status()}`);
-}
-},
-
+  booking: async ({ bookingApi }, use) => {
+    const created = await bookingApi.create(buildBooking());
+    await use(created);
+    const deleted = await bookingApi.delete(created.bookingid);
+    if (!deleted.ok()) {
+      throw new Error(`Booking cleanup failed: ${deleted.status()}`);
+    }
+  },
 });
 
 export { expect };

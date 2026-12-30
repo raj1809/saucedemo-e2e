@@ -4,14 +4,16 @@ export class BookingApi {
     this.token = null;
   }
 
-async login(username, password) {
-  const response = await this.request.post('/auth', { data: { username, password } });
-  const body = await response.json();
-  if (!body.token) {
-    throw new Error(`Booking API login failed: ${JSON.stringify(body)}`);
+  async login(username, password) {
+    const response = await this.request.post('/auth', {
+      data: { username, password },
+    });
+    const body = await response.json();
+    if (!body.token) {
+      throw new Error(`Booking API login failed: ${JSON.stringify(body)}`);
+    }
+    this.token = body.token;
   }
-  this.token = body.token;
-}
 
   async create(booking) {
     const response = await this.request.post('/booking', { data: booking });

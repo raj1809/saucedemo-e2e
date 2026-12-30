@@ -20,16 +20,16 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 
 ## Folder structure
 
-| Folder | What is in it |
-|---|---|
-| `tests/` | The test files, grouped by feature (`login`, `cart`, `checkout`, `inventory`, `api`), plus `auth.setup.js`. |
-| `pages/` | Page objects: one class per page, with its locators and actions. |
-| `components/` | Parts shared by many pages, like the header. |
-| `fixtures/` | Custom `test` that gives tests ready-made page objects and API helpers. |
-| `api/` | Helper class for calling the booking API. |
-| `data/` | Functions that build random test data. |
-| `config/` | Reads and checks the environment variables. |
-| `.github/workflows/` | The CI pipeline. |
+| Folder               | What is in it                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `tests/`             | The test files, grouped by feature (`login`, `cart`, `checkout`, `inventory`, `api`), plus `auth.setup.js`. |
+| `pages/`             | Page objects: one class per page, with its locators and actions.                                            |
+| `components/`        | Parts shared by many pages, like the header.                                                                |
+| `fixtures/`          | Custom `test` that gives tests ready-made page objects and API helpers.                                     |
+| `api/`               | Helper class for calling the booking API.                                                                   |
+| `data/`              | Functions that build random test data.                                                                      |
+| `config/`            | Reads and checks the environment variables.                                                                 |
+| `.github/workflows/` | The CI pipeline.                                                                                            |
 
 ## Set up `.env`
 
@@ -43,6 +43,7 @@ npx playwright install chromium firefox webkit
 cp .env.example .env
 npm test
 ```
+
 In Windows Command Prompt, use `copy` instead of `cp`.
 
 The logins in `.env.example` are public demo accounts. In a real project, that file would hold no passwords. The CI pipeline already reads its passwords from GitHub Secrets.
@@ -51,13 +52,13 @@ If any value is missing, the tests stop right away and tell you which one. `.env
 
 ## Run the tests
 
-| Command | What it does |
-|---|---|
-| `npm test` | Runs all tests (setup, browser tests, API tests). |
-| `npm run test:ui` | Opens Playwright's UI mode to pick, watch and debug tests. |
-| `npm run test:api` | Runs only the API tests. |
-| `npm run report` | Opens the last HTML report. |
-| `npm run lint` | Checks the code style. |
+| Command            | What it does                                               |
+| ------------------ | ---------------------------------------------------------- |
+| `npm test`         | Runs all tests (setup, browser tests, API tests).          |
+| `npm run test:ui`  | Opens Playwright's UI mode to pick, watch and debug tests. |
+| `npm run test:api` | Runs only the API tests.                                   |
+| `npm run report`   | Opens the last HTML report.                                |
+| `npm run lint`     | Checks the code style.                                     |
 
 Browser tests log in once in `tests/auth.setup.js` and reuse that session (saved in `.auth/`), so each test starts already logged in.
 
@@ -75,14 +76,14 @@ The workflow in `.github/workflows/playwright.yml` runs on every push and pull r
 
 Set these in the repo under **Settings → Secrets and variables → Actions**.
 
-| Name | Type |
-|---|---|
-| `BASE_URL` | Variable |
-| `STANDARD_USER` | Variable |
-| `LOCKED_USER` | Variable |
-| `API_URL` | Variable |
-| `API_USER` | Variable |
-| `STANDARD_PASSWORD` | Secret |
-| `API_PASSWORD` | Secret |
+| Name                | Type     |
+| ------------------- | -------- |
+| `BASE_URL`          | Variable |
+| `STANDARD_USER`     | Variable |
+| `LOCKED_USER`       | Variable |
+| `API_URL`           | Variable |
+| `API_USER`          | Variable |
+| `STANDARD_PASSWORD` | Secret   |
+| `API_PASSWORD`      | Secret   |
 
 If one of these is missing, CI stops right away with "Missing in .env: NAME".

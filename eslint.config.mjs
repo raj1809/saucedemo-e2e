@@ -3,7 +3,9 @@ import globals from 'globals';
 import playwright from 'eslint-plugin-playwright';
 
 export default [
-  { ignores: ['node_modules/', 'playwright-report/', 'test-results/', '.auth/'] },
+  {
+    ignores: ['node_modules/', 'playwright-report/', 'test-results/', '.auth/'],
+  },
   js.configs.recommended,
   {
     languageOptions: {

@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-  "lint": "eslint .",
-  "test": "playwright test",
-  "test:ui": "playwright test --ui",
-  "test:api": "playwright test --project=api",
-  "report": "playwright show-report"
-},
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -21,6 +23,7 @@
     "dotenv": "^18.0.10",
     "eslint": "^9.39.5",
     "eslint-plugin-playwright": "^2.12.3",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
   }
 }
