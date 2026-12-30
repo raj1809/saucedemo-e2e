@@ -1,7 +1,6 @@
 {
   "name": "saucedemo-e2e",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -11,10 +10,9 @@
     "test:api": "playwright test --project=api",
     "report": "playwright show-report"
   },
-  "keywords": [],
-  "author": "",
+  "author": "raj1809",
   "license": "ISC",
-  "description": "",
+  "description": "Playwright UI and API tests for a demo shop and a booking API",
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@faker-js/faker": "^9.9.0",

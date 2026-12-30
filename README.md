@@ -59,6 +59,7 @@ Each bug has a full report with steps, expected and actual results, impact and s
 - `dotenv` for settings, `@faker-js/faker` for test data
 - ESLint with the Playwright plugin, and Prettier for formatting
 - GitHub Actions for CI
+- AI assistant used for guidance and review, following the rules in `CLAUDE.md`
 
 ## Folder structure
 
