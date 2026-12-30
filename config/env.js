@@ -6,6 +6,7 @@ const required = [
   'STANDARD_USER',
   'STANDARD_PASSWORD',
   'LOCKED_USER',
+  'VISUAL_USER',
   'API_URL',
   'API_USER',
   'API_PASSWORD',
@@ -22,8 +23,13 @@ export const env = {
       username: process.env.STANDARD_USER,
       password: process.env.STANDARD_PASSWORD,
     },
+
     locked: {
       username: process.env.LOCKED_USER,
+    },
+
+    visual: {
+      username: process.env.VISUAL_USER,
     },
   },
 

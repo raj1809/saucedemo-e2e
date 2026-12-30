@@ -16,6 +16,7 @@ jobs:
       STANDARD_USER: ${{ vars.STANDARD_USER }}
       STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
       LOCKED_USER: ${{ vars.LOCKED_USER }}
+      VISUAL_USER: ${{ vars.VISUAL_USER }}
       API_URL: ${{ vars.API_URL }}
       API_USER: ${{ vars.API_USER }}
       API_PASSWORD: ${{ secrets.API_PASSWORD }}

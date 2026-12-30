@@ -1,6 +1,6 @@
 # saucedemo-e2e
 
-End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a few API tests for a booking service.
+End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus API tests for the [Restful Booker](https://restful-booker.herokuapp.com) booking service.
 
 ## What it tests
 
@@ -9,13 +9,32 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 - **Cart:** adding a product updates the badge and the cart; logging out from the header.
 - **Checkout:** a full purchase, correct item total, tax and total, and an error for each missing field.
 - **Booking API:** create, read, update and delete; guests are refused; updates with missing data are rejected.
+- **Known bugs:** three of the bugs below have a test that will alert us when they are fixed.
+
+## Bugs found
+
+Each bug has a full report with steps, expected and actual results, impact and screenshots. A good one to start with is [#6](https://github.com/raj1809/saucedemo-e2e/issues/6).
+
+| Bug                                                                                                                        | Severity | Found with      | Automated |
+| -------------------------------------------------------------------------------------------------------------------------- | -------- | --------------- | --------- |
+| [#4 Typing a last name overwrites the first name and blocks checkout](https://github.com/raj1809/saucedemo-e2e/issues/4)   | Critical | `problem_user`  | No        |
+| [#5 Finish button does nothing, so the order cannot be completed](https://github.com/raj1809/saucedemo-e2e/issues/5)       | Critical | `error_user`    | No        |
+| [#6 Products page shows wrong prices that change on every reload](https://github.com/raj1809/saucedemo-e2e/issues/6)       | High     | `visual_user`   | Yes       |
+| [#2 Customer can place an order with an empty cart](https://github.com/raj1809/saucedemo-e2e/issues/2)                     | High     | `standard_user` | Yes       |
+| [#1 Item total shows 15 decimal places for some product combinations](https://github.com/raj1809/saucedemo-e2e/issues/1)   | Medium   | `standard_user` | Yes       |
+| [#3 Creating a booking without a first name returns 500 instead of 400](https://github.com/raj1809/saucedemo-e2e/issues/3) | Medium   | Booking API     | No        |
+| [#7 Checkout button is misplaced at the top right of the cart page](https://github.com/raj1809/saucedemo-e2e/issues/7)     | Low      | `visual_user`   | No        |
+| [#8 Cart icon is misaligned on all checkout flow pages](https://github.com/raj1809/saucedemo-e2e/issues/8)                 | Low      | `visual_user`   | No        |
+| [#9 Wrong product image is shown for Sauce Labs Backpack](https://github.com/raj1809/saucedemo-e2e/issues/9)               | Low      | `visual_user`   | No        |
+
+`problem_user`, `error_user` and `visual_user` are Sauce Demo test accounts with bugs planted on purpose. Bugs #1 and #2 happen with the normal account.
 
 ## Tech stack
 
 - [Playwright Test](https://playwright.dev) with JavaScript
 - Page Object Model (locators and actions live in `pages/`, not in tests)
 - `dotenv` for settings, `@faker-js/faker` for test data
-- ESLint with the Playwright plugin
+- ESLint with the Playwright plugin, and Prettier for formatting
 - GitHub Actions for CI
 
 ## Folder structure
@@ -31,9 +50,9 @@ End-to-end tests for the [Sauce Demo](https://www.saucedemo.com) shop, plus a fe
 | `config/`            | Reads and checks the environment variables.                                                                 |
 | `.github/workflows/` | The CI pipeline.                                                                                            |
 
-## Set up `.env`
+## Quick start
 
-You need Node 22
+You need Node 22.
 
 ```
 git clone https://github.com/raj1809/saucedemo-e2e.git
@@ -48,7 +67,7 @@ In Windows Command Prompt, use `copy` instead of `cp`.
 
 The logins in `.env.example` are public demo accounts. In a real project, that file would hold no passwords. The CI pipeline already reads its passwords from GitHub Secrets.
 
-If any value is missing, the tests stop right away and tell you which one. `.env` is ignored by git, so your passwords stay on your machine.
+If any value is missing, the tests stop right away and tell you which one.
 
 ## Run the tests
 
@@ -58,9 +77,10 @@ If any value is missing, the tests stop right away and tell you which one. `.env
 | `npm run test:ui`  | Opens Playwright's UI mode to pick, watch and debug tests. |
 | `npm run test:api` | Runs only the API tests.                                   |
 | `npm run report`   | Opens the last HTML report.                                |
-| `npm run lint`     | Checks the code style.                                     |
+| `npm run lint`     | Checks the code for mistakes.                              |
+| `npm run format`   | Formats the code with Prettier.                            |
 
-Browser tests log in once in `tests/auth.setup.js` and reuse that session (saved in `.auth/`), so each test starts already logged in.
+Most browser tests reuse one login, saved in `.auth/` by `tests/auth.setup.js`, so they start already logged in. The login tests and the `visual_user` test start logged out.
 
 ## How CI works
 
@@ -81,6 +101,7 @@ Set these in the repo under **Settings → Secrets and variables → Actions**.
 | `BASE_URL`          | Variable |
 | `STANDARD_USER`     | Variable |
 | `LOCKED_USER`       | Variable |
+| `VISUAL_USER`       | Variable |
 | `API_URL`           | Variable |
 | `API_USER`          | Variable |
 | `STANDARD_PASSWORD` | Secret   |
