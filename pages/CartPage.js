@@ -14,6 +14,10 @@ export class CartPage extends BasePage {
     return this.items.filter({ hasText: name });
   }
 
+  async removeItem(name) {
+    await this.itemNamed(name).getByRole('button', { name: 'Remove' }).click();
+  }
+
   async checkout() {
     await this.checkoutButton.click();
   }
